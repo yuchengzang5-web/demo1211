@@ -1,0 +1,1600 @@
+/* ==========================================================================
+   3 种女性能量原型测试 — Editorial Warm Paper Design System
+   参考视觉来源：14 张参考照片（暖米纸张基底、英文衬线眉标、圣殿拱门、色盘圆环、六维条形图、虚线编号专栏）
+   ========================================================================== */
+
+:root {
+  --bg-outer: #ECE8DF;
+  --bg-page: #F6F4EE;
+  --bg-card: #FAF8F3;
+  --bg-card-elevated: #FCFBF8;
+  --bg-subtle: #EFECE4;
+  --bg-cool-note: #E5EAEC;
+
+  --border-soft: #E3DDD2;
+  --border-medium: #D5CEC2;
+  --border-dashed: #DCD6CA;
+
+  --ink-strong: #23211E;
+  --ink-body: #3A3632;
+  --ink-muted: #78726A;
+  --ink-faint: #9B958C;
+
+  --btn-dark: #242321;
+  --btn-dark-hover: #353330;
+
+  --accent-a: #7C5A46; /* 母亲能量 · 暖陶棕 */
+  --accent-b: #2F323A; /* 女神能量 · 暗夜黑/暮灰 */
+  --accent-b-ring: #685E7E; /* 雅典娜暮紫点缀 */
+  --accent-c: #844854; /* 情人能量 · 微醺玫瑰 */
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  --font-serif-en: Georgia, "Iowan Old Style", "Times New Roman", "Songti SC", "STSong", serif;
+
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --shadow-shell: 0 20px 60px rgba(35, 30, 22, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--bg-outer);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* 响应式容器：手机端全屏原生质感，桌面端居中精致画册质感 */
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-shell);
+}
+
+@media (min-width: 540px) {
+  body {
+    padding: 20px 0;
+  }
+  .app-shell {
+    min-height: calc(100dvh - 40px);
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(213, 206, 194, 0.75);
+  }
+}
+
+/* 顶部导航栏 */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 54px;
+  padding: 0 12px;
+  background: rgba(252, 251, 248, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(227, 221, 210, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-title {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-strong);
+  transition: background-color 0.18s ease;
+}
+
+.nav-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+/* 视图切换 */
+.view {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+}
+
+.view.active {
+  display: flex;
+  animation: fadeInView 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-scroll {
+  padding: 18px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 英文衬线眉标（核心参考视觉基因） */
+.eyebrow {
+  font-family: var(--font-serif-en);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.eyebrow-left {
+  font-family: var(--font-serif-en);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* 主视觉边框卡片（参考 Floral Soul & 恋爱动物） */
+.hero-framed-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  padding: 28px 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-hero-card {
+  background: linear-gradient(180deg, #EFEAE1 0%, var(--bg-card) 42%);
+}
+
+.cover-emblem {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 12px;
+}
+
+.cover-main-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  text-align: center;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.cover-subtitle {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+/* 椭圆关键词胶囊标签 */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tag-pill {
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  font-size: 13px;
+  color: var(--ink-body);
+  letter-spacing: 0.03em;
+}
+
+/* 内嵌浅米色摘要框（参考 FLOWER SOUL SUMMARY） */
+.inner-summary-box {
+  background: var(--bg-subtle);
+  border: 1px solid rgba(213, 206, 194, 0.65);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px;
+}
+
+.instruction-list {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.instruction-list li {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-body);
+  padding-left: 16px;
+  position: relative;
+}
+
+.instruction-list li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--accent-a);
+}
+
+.meta-chips {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-dashed);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.dot-sep {
+  color: var(--ink-faint);
+}
+
+/* 编号虚线专栏面板（参考 01 / 02 / 03 / 04 恋爱动物测试） */
+.editorial-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  padding: 24px 20px;
+}
+
+.panel-header {
+  margin-bottom: 18px;
+}
+
+.section-heading-center {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  text-align: center;
+  margin-top: 8px;
+  letter-spacing: 0.03em;
+}
+
+.section-heading-left {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+
+.numbered-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.numbered-item {
+  padding: 16px 0;
+  border-top: 1px dashed var(--border-dashed);
+}
+
+.numbered-item:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.numbered-item:last-child {
+  padding-bottom: 2px;
+}
+
+.numbered-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.num-index {
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  color: #8C645E;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.numbered-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.numbered-body {
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--ink-body);
+}
+
+/* 按钮体系 */
+.cover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.btn-primary {
+  background: var(--btn-dark);
+  color: #FAF8F4;
+  height: 52px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, background-color 0.18s ease;
+}
+
+.btn-primary:hover {
+  background: var(--btn-dark-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.988);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--ink-body);
+  border: 1px solid var(--border-medium);
+  height: 50px;
+  border-radius: 16px;
+  font-size: 15.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.cover-sub-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.text-link-btn {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  padding: 6px 4px;
+  transition: color 0.18s ease;
+}
+
+.text-link-btn:hover {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   视图 2：答题页（还原 Subjectivity 主体性测试布局与交互细节）
+   ========================================================================== */
+.quiz-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px 22px;
+  min-height: calc(100dvh - 54px);
+}
+
+@media (min-width: 540px) {
+  .quiz-layout {
+    min-height: calc(100dvh - 94px);
+  }
+}
+
+.quiz-progress-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress-count-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px 4px 2px;
+  border-radius: 8px;
+}
+
+.progress-count-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--ink-strong);
+}
+
+.quiz-right-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hint-label {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 360px) {
+  .hint-label {
+    display: none;
+  }
+}
+
+.auto-advance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  transition: all 0.18s ease;
+}
+
+.auto-advance-pill .auto-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C4BEB3;
+  transition: background-color 0.18s ease;
+}
+
+.auto-advance-pill.active {
+  border-color: #BDB5A8;
+  color: var(--ink-strong);
+}
+
+.auto-advance-pill.active .auto-dot {
+  background: #5E7361;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: #E5E1D8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #58544E;
+  border-radius: 999px;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiz-stage-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0 22px;
+}
+
+.quiz-stage {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.quiz-stage.switching {
+  opacity: 0.35;
+  transform: translateY(4px);
+}
+
+.quiz-question-title {
+  font-size: 20.5px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.56;
+  text-align: center;
+  margin: 14px 0 26px;
+  letter-spacing: 0.015em;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-card {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card-elevated);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.option-card:hover {
+  border-color: #C9C1B4;
+  background: #FFFFFF;
+}
+
+.option-card:active {
+  transform: scale(0.992);
+}
+
+/* 同心圆选中指示器（致敬 Subjectivity 参考图中的空心圆 + 选中实心紫/青白芯圆） */
+.option-radio {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.7px solid #A8A196;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.option-card[data-opt="A"] .option-radio { border-color: #9A7D6B; }
+.option-card[data-opt="B"] .option-radio { border-color: #746D88; }
+.option-card[data-opt="C"] .option-radio { border-color: #9E6E77; }
+
+.option-radio::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.option-card.selected {
+  background: #FFFFFF;
+}
+
+.option-card.selected[data-opt="A"] {
+  border-color: var(--accent-a);
+  box-shadow: 0 4px 16px rgba(124, 90, 70, 0.08);
+}
+.option-card.selected[data-opt="A"] .option-radio {
+  background: var(--accent-a);
+  border-color: var(--accent-a);
+  box-shadow: 0 0 0 4px rgba(124, 90, 70, 0.14);
+}
+
+.option-card.selected[data-opt="B"] {
+  border-color: var(--accent-b-ring);
+  box-shadow: 0 4px 16px rgba(104, 94, 126, 0.09);
+}
+.option-card.selected[data-opt="B"] .option-radio {
+  background: var(--accent-b-ring);
+  border-color: var(--accent-b-ring);
+  box-shadow: 0 0 0 4px rgba(104, 94, 126, 0.15);
+}
+
+.option-card.selected[data-opt="C"] {
+  border-color: var(--accent-c);
+  box-shadow: 0 4px 16px rgba(132, 72, 84, 0.09);
+}
+.option-card.selected[data-opt="C"] .option-radio {
+  background: var(--accent-c);
+  border-color: var(--accent-c);
+  box-shadow: 0 0 0 4px rgba(132, 72, 84, 0.14);
+}
+
+.option-card.selected .option-radio::after {
+  transform: scale(1);
+}
+
+.option-content {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.66;
+  color: var(--ink-body);
+}
+
+.option-letter {
+  font-family: var(--font-serif-en);
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-right: 5px;
+}
+
+.option-card.selected .option-content {
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+/* 底部上一题 / 下一题双按钮栏（1:1 还原 Subjectivity 底部栏） */
+.quiz-bottom-bar {
+  display: flex;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.btn-prev {
+  flex: 0 0 36%;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 16px;
+  color: var(--ink-body);
+  transition: all 0.18s ease;
+}
+
+.btn-prev:disabled {
+  color: #C2BCB2;
+  background: rgba(250, 248, 243, 0.55);
+  cursor: not-allowed;
+}
+
+.btn-prev:not(:disabled):hover {
+  background: var(--bg-subtle);
+}
+
+.btn-next {
+  flex: 1;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--btn-dark);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: all 0.18s ease;
+}
+
+.btn-next:hover {
+  background: var(--btn-dark-hover);
+}
+
+.btn-next.muted-state {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   视图 3：生成过渡仪式
+   ========================================================================== */
+.calculating-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  text-align: center;
+  gap: 14px;
+}
+
+.pulse-arch {
+  width: 72px;
+  height: 92px;
+  border-radius: 999px 999px 8px 8px;
+  background: var(--ink-strong);
+  margin-bottom: 12px;
+  animation: gentlePulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes gentlePulse {
+  from { transform: scale(0.95); opacity: 0.65; }
+  to { transform: scale(1.03); opacity: 1; }
+}
+
+.calc-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.calc-sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   视图 4：结果深度长卷（融合全部参考图美学组件）
+   ========================================================================== */
+.result-scroll {
+  padding-bottom: 52px;
+}
+
+/* 1. 顶部原型主卡 */
+.result-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  padding: 30px 22px 26px;
+}
+
+.result-arch-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 16px;
+}
+
+/* 圣殿拱门图形（融合「你像什么颜色」拱门 + 神女极简金色/象牙线描） */
+.sacred-arch {
+  width: 142px;
+  height: 174px;
+  border-radius: 999px 999px 6px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(35, 30, 24, 0.12);
+  position: relative;
+}
+
+.result-role-caption {
+  font-size: 14px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.result-archetype-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.result-en-meta {
+  font-family: var(--font-serif-en);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.result-dot-keywords {
+  font-size: 14.5px;
+  color: var(--ink-strong);
+  text-align: center;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+.result-tagline {
+  font-size: 15px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.summary-prose {
+  font-size: 15.2px;
+  line-height: 1.88;
+  color: var(--ink-body);
+  margin-top: 10px;
+}
+
+.pdf-keywords-note {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(185, 178, 166, 0.6);
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--ink-muted);
+}
+
+/* 恋爱底色横线小标题（还原「你的恋爱底色 ───────」） */
+.sub-divider-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 14px;
+}
+
+.sub-divider-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sub-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.narrative-prose {
+  font-size: 15.5px;
+  line-height: 1.92;
+  color: var(--ink-body);
+}
+
+.supplementary-prose {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--ink-muted);
+}
+
+/* 2. 三维能量占比圆盘与明细 */
+.spectrum-wheel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 18px 0 16px;
+}
+
+.energy-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.energy-row {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.energy-row.is-dominant {
+  border-color: var(--border-medium);
+  background: #FFFFFF;
+}
+
+.energy-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.energy-row-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.energy-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dominant-mini-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.energy-row-stat {
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-row-count {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-right: 6px;
+}
+
+.slim-bar-track {
+  width: 100%;
+  height: 7px;
+  background: #E6E2D9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.slim-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.distribution-caption {
+  margin-top: 16px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* 3. 六维度生长/能量画像（1:1 还原 Floral Soul 六维度条形图 + 底部语录框） */
+.dimension-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.dim-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.dim-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.dim-score {
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-desc {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.section-rule {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 22px 0;
+}
+
+.quote-callout-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  padding: 22px 20px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+/* 4. 分模块解读与第 28-30 题核验卡片（还原「分模块解读」圆角堆叠卡片） */
+.module-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.module-card {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 20px 20px;
+}
+
+.module-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.module-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.verify-badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  color: var(--ink-body);
+  white-space: nowrap;
+}
+
+.verify-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.verify-chip {
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--ink-body);
+}
+
+.module-card-body {
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--ink-muted);
+}
+
+.module-card-body strong {
+  color: var(--ink-body);
+  font-weight: 600;
+}
+
+/* 5. 专属配色四象限圆盘 + 提醒 + 充电 + 穿搭（还原「你像什么颜色」极简居中杂志排版） */
+.magazine-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.mag-small-cn {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+
+.mag-big-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin-top: 8px;
+  letter-spacing: 0.03em;
+}
+
+.mag-en-sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.palette-quad-grid {
+  position: relative;
+  margin: 22px auto 20px;
+  max-width: 340px;
+}
+
+.palette-corners-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.palette-swatch-label {
+  text-align: left;
+}
+
+.palette-swatch-label.right {
+  text-align: right;
+}
+
+.swatch-cn {
+  font-size: 14.5px;
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.swatch-hex {
+  font-family: var(--font-serif-en);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.quad-circle-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.mag-caption {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.mag-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 28px 0;
+}
+
+.mag-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin: 10px 0 16px;
+  letter-spacing: 0.03em;
+}
+
+.mag-sub-highlight {
+  font-size: 15px;
+  color: var(--ink-strong);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.mag-prose {
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--ink-body);
+}
+
+/* 6. 协同组合内嵌卡（还原「天鹅 × 小熊猫｜轻松与优雅」酒红标题卡片） */
+.synergy-card {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 18px 18px;
+  margin-top: 12px;
+}
+
+.synergy-title {
+  font-size: 15.8px;
+  font-weight: 600;
+  color: #7D4B53;
+  margin-bottom: 8px;
+}
+
+.synergy-body {
+  font-size: 14.6px;
+  line-height: 1.82;
+  color: var(--ink-body);
+}
+
+/* 底部蓝灰温柔结语框（还原 c0c79760 底部圆角寄语框） */
+.closing-blessing-pill {
+  background: var(--bg-cool-note);
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 14.2px;
+  line-height: 1.82;
+  color: #4D595E;
+}
+
+/* 结果页底部操作与免责声明（还原 72579d24） */
+.result-footer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.result-cta-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.result-cta-row > button {
+  flex: 1;
+}
+
+.result-text-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-disclaimer {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-faint);
+  padding: 0 8px;
+}
+
+/* ==========================================================================
+   抽屉弹窗系统（菜单、答题卡、图鉴、分享海报）
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(28, 25, 22, 0.44);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeBackdrop 0.2s ease;
+}
+
+@media (min-width: 540px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.action-sheet, .modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-page);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 20px 28px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.14);
+}
+
+@media (min-width: 540px) {
+  .action-sheet, .modal-card {
+    border-radius: 24px;
+  }
+}
+
+.modal-tall {
+  padding: 22px 20px 26px;
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: #D4CEC2;
+  margin: 0 auto 14px;
+}
+
+.sheet-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sheet-group {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.sheet-btn {
+  width: 100%;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--ink-strong);
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+}
+
+.sheet-btn:last-child {
+  border-bottom: none;
+}
+
+.sheet-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.sheet-btn.danger {
+  color: #A13D42;
+}
+
+.sheet-badge {
+  font-size: 12.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.sheet-sublabel {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 4px 2px 8px;
+}
+
+.sheet-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.demo-chip {
+  padding: 11px 6px;
+  border-radius: 12px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  font-size: 12.5px;
+  color: var(--ink-body);
+  text-align: center;
+}
+
+.demo-chip:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-medium);
+}
+
+.sheet-cancel {
+  width: 100%;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Modal 通用头部 */
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin-top: 3px;
+}
+
+.icon-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.modal-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* 30 题答题网格 */
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.grid-dot {
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  position: relative;
+}
+
+.grid-dot.answered {
+  background: var(--bg-subtle);
+  border-color: var(--border-medium);
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.grid-dot.current {
+  border-color: var(--ink-strong);
+  box-shadow: 0 0 0 1px var(--ink-strong);
+}
+
+.grid-dot.special::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-c);
+}
+
+.grid-dot-pick {
+  font-family: var(--font-serif-en);
+  font-size: 10px;
+  color: var(--accent-a);
+}
+
+.answer-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px dashed var(--border-dashed);
+  padding-top: 14px;
+}
+
+.review-row {
+  padding: 12px 14px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.review-q {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.review-a {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* 原型图鉴列表 */
+.encyclopedia-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ency-card {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.ency-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.ency-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.ency-kw {
+  font-size: 13.5px;
+  line-height: 1.7;
+  background: var(--bg-subtle);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color: var(--ink-body);
+}
+
+.ency-desc {
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--ink-body);
+}
+
+/* 海报 Canvas 预览 */
+.poster-preview-wrap {
+  background: var(--bg-subtle);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+#poster-canvas {
+  max-width: 100%;
+  max-height: 55dvh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 轻提示 Toast */
+.toast {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  background: rgba(35, 33, 30, 0.92);
+  color: #FAF8F4;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}

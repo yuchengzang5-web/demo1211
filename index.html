@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3 种女性能量原型测试</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部导航栏（还原参考图极简导航） -->
+    <header class="top-nav">
+      <button id="btn-nav-back" class="nav-icon-btn" type="button" aria-label="返回" title="返回">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <h1 class="nav-title" id="nav-title">3 种女性能量原型测试</h1>
+      <button id="btn-nav-more" class="nav-icon-btn" type="button" aria-label="更多菜单" title="更多选项">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5.5" cy="12" r="1.6"></circle>
+          <circle cx="12" cy="12" r="1.6"></circle>
+          <circle cx="18.5" cy="12" r="1.6"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 视图 1：封面与测试前须知 -->
+    <main id="view-cover" class="view active">
+      <div class="content-scroll">
+        <section class="hero-framed-card cover-hero-card">
+          <p class="eyebrow">FEMININE ENERGY ARCHETYPES</p>
+
+          <!-- 三重神女圣殿拱门极简线描徽章 -->
+          <div class="cover-emblem" aria-hidden="true">
+            <svg width="108" height="120" viewBox="0 0 108 120" fill="none">
+              <path d="M18 110V54C18 34.1177 34.1177 18 54 18C73.8823 18 90 34.1177 90 54V110" stroke="#7A7368" stroke-width="1.3"/>
+              <path d="M26 110V55C26 39.536 38.536 27 54 27C69.464 27 82 39.536 82 55V110" stroke="#BEB7AC" stroke-width="0.9" stroke-dasharray="2 3"/>
+              <line x1="12" y1="110" x2="96" y2="110" stroke="#7A7368" stroke-width="1.3"/>
+              <!-- 中心星芒与月相植物意象 -->
+              <circle cx="54" cy="52" r="11" stroke="#5E584F" stroke-width="1.2"/>
+              <path d="M58 43.5C53.5 45 50.5 48.2 50.5 52C50.5 55.8 53.5 59 58 60.5" stroke="#8C6D58" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M54 67V98" stroke="#5E584F" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M54 78C47 75 43 79 45 84C48 85 52 82 54 78Z" stroke="#7B8473" stroke-width="1.1" fill="rgba(155,163,146,0.16)"/>
+              <path d="M54 85C61 82 65 86 63 91C60 92 56 89 54 85Z" stroke="#9A666E" stroke-width="1.1" fill="rgba(132,72,84,0.13)"/>
+              <path d="M54 32L55.6 36.4L60 38L55.6 39.6L54 44L52.4 39.6L48 38L52.4 36.4L54 32Z" fill="#7A7368" opacity="0.55"/>
+            </svg>
+          </div>
+
+          <h2 class="cover-main-title">3 种女性能量原型</h2>
+          <p class="cover-subtitle">探索栖居于你内在的德墨忒尔、雅典娜与维纳斯</p>
+
+          <div class="pill-row">
+            <span class="tag-pill">母亲 · 德墨忒尔</span>
+            <span class="tag-pill">女神 · 雅典娜</span>
+            <span class="tag-pill">情人 · 维纳斯</span>
+          </div>
+
+          <div class="inner-summary-box">
+            <p class="eyebrow-left">TEST INSTRUCTIONS · 测试说明</p>
+            <ul class="instruction-list" id="cover-instructions"></ul>
+            <div class="meta-chips">
+              <span>30 道直觉题</span>
+              <span class="dot-sep">·</span>
+              <span>约 3–5 分钟</span>
+              <span class="dot-sep">·</span>
+              <span>含反向验证与三维图谱</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 测试前须知（还原参考图 01/02/03 虚线编号专栏） -->
+        <section class="editorial-panel">
+          <div class="panel-header">
+            <p class="eyebrow">BEFORE YOU BEGIN</p>
+            <h3 class="section-heading-center">测试前须知</h3>
+          </div>
+          <div id="cover-prenotices" class="numbered-list"></div>
+        </section>
+
+        <div class="cover-actions">
+          <button id="btn-start-quiz" class="btn-primary btn-block" type="button">
+            开始直觉探索
+          </button>
+          <button id="btn-resume-quiz" class="btn-secondary btn-block hidden" type="button">
+            继续上次进度
+          </button>
+          <div class="cover-sub-links">
+            <button id="btn-open-encyclopedia-cover" class="text-link-btn" type="button">预览三种原型定义</button>
+            <span class="dot-sep">·</span>
+            <button id="btn-quick-demo-cover" class="text-link-btn" type="button">快速体验示例报告</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 视图 2：答题流程页（严格还原 Subjectivity 主体性测试呼吸感布局） -->
+    <main id="view-quiz" class="view">
+      <div class="quiz-layout">
+        <!-- 顶部进度区 -->
+        <div class="quiz-progress-header">
+          <div class="quiz-progress-meta">
+            <button id="btn-open-sheet" class="progress-count-btn" type="button" title="点击打开答题卡">
+              <span id="quiz-progress-text">01 / 30</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </button>
+            <div class="quiz-right-hint">
+              <span class="hint-label">凭第一直觉选择</span>
+              <button id="btn-toggle-auto" class="auto-advance-pill active" type="button" aria-pressed="true">
+                <span class="auto-dot"></span>自动下一题
+              </button>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1">
+            <div id="quiz-progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+          </div>
+        </div>
+
+        <!-- 题目与选项舞台 -->
+        <div class="quiz-stage-wrap">
+          <div id="quiz-question-card" class="quiz-stage">
+            <p id="quiz-eyebrow" class="eyebrow">SELF-REPORT ITEM</p>
+            <h2 id="quiz-question-text" class="quiz-question-title"></h2>
+
+            <div id="quiz-options-list" class="quiz-options-list" role="radiogroup" aria-labelledby="quiz-question-text">
+              <!-- JS 动态渲染 A / B / C 三个选项 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部双按钮栏（还原参考图「上一题」+「下一题 / 查看结果」） -->
+        <footer class="quiz-bottom-bar">
+          <button id="btn-prev-q" class="btn-prev" type="button" disabled>上一题</button>
+          <button id="btn-next-q" class="btn-next" type="button">下一题</button>
+        </footer>
+      </div>
+    </main>
+
+    <!-- 视图 3：生成过渡仪式 -->
+    <main id="view-calculating" class="view">
+      <div class="calculating-stage">
+        <div class="pulse-arch" aria-hidden="true"></div>
+        <p class="eyebrow">WEAVING YOUR SPECTRUM</p>
+        <h2 class="calc-title">正在凝结你的三维女性能量图谱</h2>
+        <p class="calc-sub">核算 A / B / C 比例 · 交叉比对第 28–30 题核心直觉</p>
+      </div>
+    </main>
+
+    <!-- 视图 4：结果深度解读长卷（融合全部参考照片的视觉模块） -->
+    <main id="view-result" class="view">
+      <div id="result-scroll-container" class="content-scroll result-scroll">
+        <!-- JS 动态渲染完整结果长卷 -->
+      </div>
+    </main>
+
+    <!-- 抽屉 1：右上角 ··· 更多操作菜单 -->
+    <div id="modal-more" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="更多操作">
+      <div class="action-sheet">
+        <div class="sheet-handle"></div>
+        <p class="sheet-title">测试菜单与预览</p>
+        <div class="sheet-group">
+          <button class="sheet-btn" data-action="open-sheet" type="button">
+            <span>查看 30 题答题卡与进度</span>
+            <span class="sheet-badge" id="menu-answered-badge">0/30</span>
+          </button>
+          <button class="sheet-btn" data-action="open-encyclopedia" type="button">
+            <span>三种女性能量原型图鉴（PDF 原文定义）</span>
+          </button>
+        </div>
+        <p class="sheet-sublabel">快速预览各原型报告样式（不影响正式重测）</p>
+        <div class="sheet-demo-grid">
+          <button class="demo-chip" data-demo="A" type="button">母亲 · 德墨忒尔</button>
+          <button class="demo-chip" data-demo="B" type="button">女神 · 雅典娜</button>
+          <button class="demo-chip" data-demo="C" type="button">情人 · 维纳斯</button>
+        </div>
+        <div class="sheet-group sheet-danger-group">
+          <button class="sheet-btn danger" data-action="restart-quiz" type="button">
+            <span>清空记录并重新开始测试</span>
+          </button>
+        </div>
+        <button class="sheet-cancel" data-close-modal="modal-more" type="button">取消</button>
+      </div>
+    </div>
+
+    <!-- 抽屉 2：30 题答题卡与作答回顾 -->
+    <div id="modal-sheet" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="答题卡">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow-left">ANSWER OVERVIEW</p>
+            <h3 class="modal-title">30 题作答概览</h3>
+          </div>
+          <button class="icon-close-btn" data-close-modal="modal-sheet" type="button" aria-label="关闭">✕</button>
+        </div>
+        <p class="modal-hint">点击任意题号可跳转查看或修改；第 28–30 题为核心直觉与反向验证题。</p>
+        <div id="answer-grid" class="answer-grid"></div>
+        <div id="answer-review-list" class="answer-review-list"></div>
+      </div>
+    </div>
+
+    <!-- 抽屉 3：三种女性能量原型完整图鉴 -->
+    <div id="modal-encyclopedia" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="三种能量原型图鉴">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow-left">ARCHETYPE COMPENDIUM</p>
+            <h3 class="modal-title">三种神圣女性能量原型</h3>
+          </div>
+          <button class="icon-close-btn" data-close-modal="modal-encyclopedia" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div id="encyclopedia-body" class="encyclopedia-body"></div>
+      </div>
+    </div>
+
+    <!-- 抽屉 4：可保存分享卡片海报预览 -->
+    <div id="modal-poster" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="保存结果卡片">
+      <div class="modal-card modal-tall">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow-left">SHAREABLE CARD</p>
+            <h3 class="modal-title">专属能量图谱纪念卡</h3>
+          </div>
+          <button class="icon-close-btn" data-close-modal="modal-poster" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="poster-preview-wrap">
+          <canvas id="poster-canvas" width="750" height="1160"></canvas>
+        </div>
+        <div class="poster-actions">
+          <button id="btn-download-poster" class="btn-primary btn-block" type="button">下载高清 PNG 结果卡片</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻提示 Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
